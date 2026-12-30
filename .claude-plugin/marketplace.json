@@ -1,0 +1,11 @@
+{
+  "name": "explainer-video",
+  "owner": { "name": "kenaki" },
+  "plugins": [
+    {
+      "name": "explainer-video",
+      "source": "./",
+      "description": "Turns a concept into a narrated 3D explainer video (MP4), rendered offline."
+    }
+  ]
+}

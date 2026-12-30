@@ -1,0 +1,36 @@
+{
+ "title": "How an LLM works", "voice": "af_heart", "speed": 1.0,
+ "scenes": [
+  {"id": "hook", "lines": [
+    {"id": "one", "text": "A language model does one thing: given some text, it predicts the next token."},
+    {"id": "follow", "text": "Let's follow one sentence through it, and see where that prediction comes from."}]},
+  {"id": "embed", "chapter": "Tokens become vectors", "lines": [
+    {"id": "split", "text": "First, the text is split into tokens. Each one is looked up as a vector: a long list of numbers."},
+    {"id": "state", "text": "Think of that vector as the token's running state. Every layer reads it, and adds something to it."}]},
+  {"id": "attn", "chapter": "Attention", "lines": [
+    {"id": "share", "text": "Each layer has two parts. The first is attention, where tokens share information."},
+    {"id": "query", "text": "Take the last token, \"it\". It sends out a query: what am I looking for?"},
+    {"id": "key", "text": "Every token it can see, including itself, holds up a key: what do I have to offer?"},
+    {"id": "score", "text": "Query times key gives a score, and softmax turns the scores into weights. Here, \"cat\" scores highest."},
+    {"id": "value", "text": "Then the values flow in. The weights decide how much of each value gets added to \"it\"."},
+    {"id": "mask", "text": "And attention only looks backward. Future tokens are masked, so the model can't peek at the answer."}]},
+  {"id": "mlp", "chapter": "MLP", "lines": [
+    {"id": "alone", "text": "The second part is the MLP. It works on each token alone, with no sharing."},
+    {"id": "facts", "text": "Much of what the model knows seems to be stored here."}]},
+  {"id": "stack", "chapter": "Stack the layers", "lines": [
+    {"id": "pile", "text": "Attention, then MLP. That's one layer."},
+    {"id": "rise", "text": "Stack dozens of them, and with every layer, each vector picks up more context."}]},
+  {"id": "predict", "chapter": "Predict the next token", "lines": [
+    {"id": "last", "text": "At the top, only the last token's vector is used. It becomes a score for every token in the vocabulary, and softmax makes those probabilities."},
+    {"id": "pick", "text": "\"Was\" comes out on top. We add it to the input, and run the whole thing again.", "hold": 0.3},
+    {"id": "loop", "text": "One token at a time. That's all text generation is."}]},
+  {"id": "train", "chapter": "Training", "lines": [
+    {"id": "guess", "text": "Nobody programs any of this in. During training, the model guesses the next token, and we measure how wrong it was."},
+    {"id": "nudge", "text": "Then every weight gets nudged to make that error smaller. Repeat that over trillions of tokens, and the loss comes down."}]},
+  {"id": "recap", "lines": [
+    {"id": "r1", "text": "So: tokens become vectors."},
+    {"id": "r2", "text": "Attention mixes them."},
+    {"id": "r3", "text": "MLPs process them."},
+    {"id": "r4", "text": "And the last one predicts what comes next."}]}
+ ]
+}

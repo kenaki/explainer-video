@@ -1,0 +1,13 @@
+<!doctype html><meta charset="utf-8"><link rel="icon" href="data:,">
+<link rel="stylesheet" href="/inter/400.css"><link rel="stylesheet" href="/inter/500.css"><link rel="stylesheet" href="/inter/600.css"><link rel="stylesheet" href="/inter/700.css">
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/","stage":"/engine/stage.js"}}</script>
+<script type="module">
+import { createStage } from 'stage';
+const tl = await (await fetch('/project/build/timeline.json')).json();
+await Promise.all(['400','500','600','700'].map(w => document.fonts.load(w + ' 40px Inter', 'Aāα→Ж−')));
+const stage = createStage(tl);
+const { default: build } = await import('/project/scene.js');
+const draw = await build(stage);
+window.renderFrame = t => stage.frame(t, draw);
+window.renderFrame(0); window.ready = true;
+</script>

@@ -1,0 +1,8 @@
+{
+ "title": "How a hash map finds a key", "voice": "af_heart",
+ "scenes": [
+  {"id": "lookup", "chapter": "Hash map lookup", "lines": [
+    {"id": "ask", "text": "You ask a hash map for the key \"cat\"."},
+    {"id": "hash", "text": "A hash function turns that key into a bucket number, so it jumps straight there without searching."}]}
+ ]
+}
